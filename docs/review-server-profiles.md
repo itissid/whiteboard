@@ -1,8 +1,12 @@
 # Review Server Connection Profiles
 
+> These API-only profiles belong to the fork's Desktop client. For the current
+> Mac deployment use [Preview Remote Hosts](macos-remote-review-server-install.md)
+> instead. No Mac tunnel or saved HTTP endpoint is required.
+
 Whiteboard Desktop can save multiple named Review Server Connection Profiles. Each profile contains a Review Server URL and an explicit API-only Source Access Mode. Profile names, URLs, identifiers, and the active selection are ordinary Desktop settings; Review Server Tokens are stored separately in the operating system's secret storage.
 
-Whiteboard does not create or supervise network transport. Before adding a profile, make the Review Server endpoint reachable using transport managed outside Whiteboard and obtain its Review Server Token from the server operator.
+For these profiles, Desktop does not create or supervise network transport. Before adding a profile, make the Review Server endpoint reachable using transport managed outside Whiteboard and obtain its Review Server Token from the server operator.
 
 ## Add and manage profiles
 

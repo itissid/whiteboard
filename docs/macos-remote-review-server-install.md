@@ -1,4 +1,22 @@
-# Build and install Whiteboard on macOS with a remote Review Server
+# Whiteboard on macOS: Preview Remote Hosts
+
+For the current Mac deployment use **Whiteboard Preview** and the provisioned
+`whiteboard-vm` SSH alias. This is an upstream Preview build, not the app built by
+this fork. In Preview set `review.remote.hosts` to `["whiteboard-vm"]` and
+`review.remote.install` to `"never"` (the VM already has the matching runtime).
+Open Preview and select the remote host. No local HTTP profile or tunnel is needed.
+
+Preview connects at startup and can retry while running or on wake. The optional
+Pi `/whiteboard` command checks the backend over SSH before opening Preview.
+The Mac CLI also connects independently when invoked. For provisioning and
+local checks see `whiteboard/rootless/README.md` in the devbox repository.
+
+## Superseded: fork-built Desktop and automatic tunnel
+
+> **Historical instructions only.** Everything below describes the old API-only
+> profile. Do not run `make install` or the tunnel setup targets for Preview:
+> they can start `dev.fast.review-tunnel`, which retries SSH even when the app
+> is closed. The old Mac listener on port 34125 is not the VM's internal backend.
 
 This workflow installs the Whiteboard GUI in `/Applications` and keeps the persistent Review Server on devbox. A per-user macOS LaunchAgent maintains the SSH tunnel:
 
@@ -18,7 +36,7 @@ The Docker service does not publish a TrueNAS or LAN port. The Mac listener bind
 
 When the saved `TrueNAS Devbox` profile is active, Whiteboard loads it before requesting an embedded connection. The embedded Mac Review Server therefore does not start. If the remote endpoint is unavailable, Whiteboard shows a disconnected state instead of silently falling back to local review state.
 
-## Prerequisites
+### Prerequisites
 
 The tested installation requires:
 
@@ -32,7 +50,7 @@ The tested installation requires:
 
 The Make workflow finds Node 24 under a normal NVM installation even when the caller's current shell selects another Node version. Set `WHITEBOARD_NODE24_BIN` to the appropriate `bin` directory if Node 24 is installed elsewhere.
 
-## Build and install
+### Build and install
 
 From the repository root:
 
@@ -57,7 +75,7 @@ The LaunchAgent forwards:
 
 It uses `autossh`, `ExitOnForwardFailure`, SSH keepalives, `RunAtLoad`, and launchd `KeepAlive`.
 
-## First launch and profile setup
+### First launch and profile setup
 
 Open the installed application:
 
@@ -93,7 +111,7 @@ On a completely fresh profile, Whiteboard may briefly start its embedded server 
 
 The current API-only server can show a non-blocking local CLI installation warning because it does not expose the Desktop install-status endpoint. This does not indicate a tunnel or profile failure.
 
-## Make targets
+### Make targets
 
 Run all targets from `~/workspace/whiteboard`.
 
@@ -123,7 +141,7 @@ make install-tunnel \
   REMOTE_PORT=34125
 ```
 
-## Verify the installation
+### Verify the installation
 
 Run:
 
@@ -158,7 +176,7 @@ Inspect launchd directly with:
 launchctl print "gui/$(id -u)/dev.fast.review-tunnel"
 ```
 
-## Rebuild and upgrade
+### Rebuild and upgrade
 
 Pull and reinstall:
 
@@ -170,7 +188,7 @@ make install
 
 The install preserves Whiteboard's user data and Keychain items. Because each local ad-hoc build has a new code signature, macOS may ask for access to **Whiteboard Safe Storage** again. Select **Always Allow**. The saved Review Server token should then become available without re-entering it.
 
-## Uninstall
+### Uninstall
 
 ```bash
 cd ~/workspace/whiteboard
@@ -179,7 +197,7 @@ make uninstall
 
 This removes `/Applications/Whiteboard.app` and the tunnel LaunchAgent. It intentionally preserves Whiteboard's user settings and Keychain credentials so reinstalling does not destroy the configured profile.
 
-## Learning-test results
+### Learning-test results
 
 The workflow was verified on the target Mac against the live `whiteboard:34125` Docker service:
 

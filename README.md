@@ -7,7 +7,7 @@
   <h1>Whiteboard</h1>
   <p><strong>an open-source IDE for thoughtful software design</strong></p>
   <p>
-    <a href="docs/macos-remote-review-server-install.md">Build and install for macOS</a> ·
+    <a href="docs/macos-remote-review-server-install.md">Whiteboard Preview on macOS</a> ·
     <a href="https://dev.fast">Website</a> ·
     <a href="https://discord.gg/wYvd2cpMQg">Discord</a>
   </p>
@@ -29,14 +29,14 @@ Here’s a 1 min demo video explaining more: https://www.youtube.com/watch?v=ChP
 
 ## Installation
 
-This fork runs the Whiteboard GUI on macOS while the persistent Review Server
-runs remotely on devbox. Follow the tested
-[macOS build, installation, and automatic-tunnel guide](docs/macos-remote-review-server-install.md).
+The current Mac setup uses [Whiteboard Preview with a Remote Host](docs/macos-remote-review-server-install.md).
+Preview connects directly to the VM over SSH. Skip this fork’s `make install`:
+it installs the older Desktop app and starts a background tunnel that Preview doesn’t use.
 
 ## Quickstart
 
-1. [Build and install Whiteboard with its automatic SSH tunnel](docs/macos-remote-review-server-install.md),
-   then open the app.
+1. Open Whiteboard Preview (or run `/whiteboard` in Pi) and select the configured
+   `whiteboard-vm` Remote Host.
 2. Connect Claude Code, Codex, or another coding agent from the welcome screen.
 3. Ask your agent to review your current branch against up-to-date main and
    open the result in Whiteboard.
@@ -85,10 +85,8 @@ We found it difficult to reason about what set of decisions our agents made auto
 Whiteboard is MIT-licensed and runs against your local checkouts. A hosted
 product for teams is planned, and everything will always remain self-hostable.
 
-For this fork's split Linux-server/macOS-Desktop setup, start with the
-[macOS installation guide](docs/macos-remote-review-server-install.md). The
-[TrueNAS headless deployment guide](deploy/whiteboard-headless/DEPLOYMENT.md)
-documents the remote Docker service itself.
+The [TrueNAS headless deployment guide](deploy/whiteboard-headless/DEPLOYMENT.md)
+documents the superseded API-only setup, not the current Mac deployment.
 
 ## Known limitations
 

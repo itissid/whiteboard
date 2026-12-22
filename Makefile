@@ -20,7 +20,9 @@ APP_ENV = WHITEBOARD_APP_SOURCE="$(APP_SOURCE)" WHITEBOARD_APP_DEST="$(APP_DEST)
 
 help:
 	@printf '%s\n' \
-	  'Whiteboard local macOS installer' \
+	  'Legacy fork installer — superseded for Whiteboard Preview' \
+	  'Preview uses Remote Hosts. Do not run make install or start a tunnel for Preview.' \
+	  'See docs/macos-remote-review-server-install.md.' \
 	  '' \
 	  '  make build-app       Build a self-contained, ad-hoc-signed Whiteboard.app' \
 	  '  make install-app     Copy the built bundle to /Applications' \

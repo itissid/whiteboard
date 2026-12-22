@@ -1,4 +1,8 @@
-# TrueNAS Headless Deployment
+# TrueNAS Headless Deployment (legacy)
+
+> **Superseded for the Mac deployment.** Whiteboard Preview uses a native SSH
+> [Remote Host](../../docs/macos-remote-review-server-install.md) on the VM.
+> The TrueNAS service and API-only profile below describe the older fork.
 
 This deployment runs the fork's headless Review Server on the TrueNAS Docker engine and exposes it only on the existing `devnet` network. It does not publish a host or LAN port.
 
@@ -61,23 +65,11 @@ The whole projects dataset is mounted at the same absolute devbox path so API-on
 
 Back up or snapshot the TrueNAS `ServiceAndDataPool/projects` dataset. The state directory includes the Review database, discovery record, and mode-`0600` Compose token source; backups must be protected accordingly.
 
-## Mac transport and Desktop profile
+## Mac transport and Desktop profile (superseded)
 
-Start the tunnel on the Mac:
-
-```bash
-ssh -N -L 34125:whiteboard:34125 truenas-dev-2
-```
-
-Use the fork-built Whiteboard Desktop with an API-only server profile:
-
-```text
-URL:        http://127.0.0.1:34125
-Token:      the same token supplied to start.sh
-Source mode: API-only
-```
-
-Whiteboard does not create or supervise the SSH tunnel.
+The fork's API-only Desktop profile used an external SSH forward from Mac
+`127.0.0.1:34125` to `whiteboard:34125` on devnet. Do not recreate the forward
+or install its LaunchAgent for Preview.
 
 ## Operations
 
